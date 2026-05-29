@@ -24,20 +24,20 @@
 <!-- Theme Color -->
 <meta name="theme-color" content="#0A1628">
 
-<!-- Open Graph / Facebook (UPDATE THESE URLs AFTER DEPLOYING) -->
+<!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://YOUR-URL-HERE/">
+<meta property="og:url" content="https://signal-not-noise.github.io/Restore-Britain-Quiz/">
 <meta property="og:title" content="Restore Britain Quiz | Test Your Patriot Knowledge">
 <meta property="og:description" content="20 random questions on Restore Britain’s policies, leadership, victories and vision. How much of a patriot are you?">
-<meta property="og:image" content="https://YOUR-URL-HERE/preview.jpg">
+<meta property="og:image" content="https://signal-not-noise.github.io/Restore-Britain-Quiz/preview.jpg">
 <meta property="og:site_name" content="Restore Britain Quiz">
 
-<!-- Twitter / X (UPDATE THESE URLs AFTER DEPLOYING) -->
+<!-- Twitter / X -->
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://YOUR-URL-HERE/">
+<meta property="twitter:url" content="https://signal-not-noise.github.io/Restore-Britain-Quiz/">
 <meta property="twitter:title" content="Restore Britain Quiz | Test Your Patriot Knowledge">
 <meta property="twitter:description" content="How well do you know Restore Britain? 20 questions on policies, leadership & achievements. Created by @_SignalNotNoise.">
-<meta property="twitter:image" content="https://YOUR-URL-HERE/preview.jpg">
+<meta property="twitter:image" content="https://signal-not-noise.github.io/Restore-Britain-Quiz/preview.jpg">
 
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Roboto+Mono:wght@500&amp;display=swap');
@@ -117,19 +117,12 @@
     font-weight: 600;
   }
 
-  .union-jack {
+  .uk-flag {
     display: inline-block;
-    width: 38px;
-    height: 24px;
-    background: linear-gradient(#B22222 33%, #fff 33%, #fff 66%, #B22222 66%);
-    position: relative;
+    vertical-align: middle;
     border: 1px solid #C9A227;
-  }
-  .union-jack::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(45deg, transparent 40%, #00247D 40%, #00247D 60%, transparent 60%);
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
 
   .card {
@@ -372,7 +365,19 @@
   <div id="start-screen">
     <div class="header">
       <div class="logo">
-        <div class="union-jack"></div>
+        <svg class="uk-flag" width="38" height="24" viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg" aria-label="Union Jack">
+  <rect width="50" height="30" fill="#00247D"/>
+  <!-- White diagonals (St Andrew &amp; St Patrick) -->
+  <path d="M0 0L50 30M50 0L0 30" stroke="#fff" stroke-width="6"/>
+  <!-- Red diagonals -->
+  <path d="M0 0L50 30M50 0L0 30" stroke="#CF142B" stroke-width="3"/>
+  <!-- White cross (St George) -->
+  <rect x="19" y="0" width="12" height="30" fill="#fff"/>
+  <rect x="0" y="9" width="50" height="12" fill="#fff"/>
+  <!-- Red cross -->
+  <rect x="21" y="0" width="8" height="30" fill="#CF142B"/>
+  <rect x="0" y="11" width="50" height="8" fill="#CF142B"/>
+</svg>
         <div class="logo-text">RESTORE BRITAIN</div>
       </div>
       <div class="tagline">Knowledge • Pride • Action</div>
@@ -405,7 +410,19 @@
   <div id="quiz-screen" style="display:none;">
     <div class="header">
       <div class="logo" style="margin-bottom:4px;">
-        <div class="union-jack"></div>
+        <svg class="uk-flag" width="38" height="24" viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg" aria-label="Union Jack">
+  <rect width="50" height="30" fill="#00247D"/>
+  <!-- White diagonals (St Andrew &amp; St Patrick) -->
+  <path d="M0 0L50 30M50 0L0 30" stroke="#fff" stroke-width="6"/>
+  <!-- Red diagonals -->
+  <path d="M0 0L50 30M50 0L0 30" stroke="#CF142B" stroke-width="3"/>
+  <!-- White cross (St George) -->
+  <rect x="19" y="0" width="12" height="30" fill="#fff"/>
+  <rect x="0" y="9" width="50" height="12" fill="#fff"/>
+  <!-- Red cross -->
+  <rect x="21" y="0" width="8" height="30" fill="#CF142B"/>
+  <rect x="0" y="11" width="50" height="8" fill="#CF142B"/>
+</svg>
         <span style="font-family:'Playfair Display',Georgia,serif; font-size:26px; color:#C9A227; letter-spacing:2px;">RESTORE BRITAIN</span>
       </div>
     </div>
@@ -428,7 +445,19 @@
   <div id="end-screen" style="display:none;">
     <div class="header">
       <div class="logo">
-        <div class="union-jack"></div>
+        <svg class="uk-flag" width="38" height="24" viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg" aria-label="Union Jack">
+  <rect width="50" height="30" fill="#00247D"/>
+  <!-- White diagonals (St Andrew &amp; St Patrick) -->
+  <path d="M0 0L50 30M50 0L0 30" stroke="#fff" stroke-width="6"/>
+  <!-- Red diagonals -->
+  <path d="M0 0L50 30M50 0L0 30" stroke="#CF142B" stroke-width="3"/>
+  <!-- White cross (St George) -->
+  <rect x="19" y="0" width="12" height="30" fill="#fff"/>
+  <rect x="0" y="9" width="50" height="12" fill="#fff"/>
+  <!-- Red cross -->
+  <rect x="21" y="0" width="8" height="30" fill="#CF142B"/>
+  <rect x="0" y="11" width="50" height="8" fill="#CF142B"/>
+</svg>
         <div class="logo-text">RESTORE BRITAIN</div>
       </div>
     </div>
