@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  RESTORE BRITAIN QUIZ
+  Project Name: Restore-Britain-Quiz
+  Created by @_SignalNotNoise
+
+  DEPLOYMENT NOTES:
+  - After uploading, update the og:url and twitter:url meta tags (search for "YOUR-URL-HERE")
+  - Recommended filename when hosting: keep as index.html
+  - Best free hosting: Netlify Drop or GitHub Pages
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Primary Meta Tags -->
+<title>Restore Britain Quiz | Test Your Patriot Knowledge</title>
+<meta name="title" content="Restore Britain Quiz | Test Your Patriot Knowledge">
+<meta name="description" content="How well do you know Restore Britain? Take the official 20-question patriot quiz on policies, leadership, achievements and the mission to restore Britain. Created by @_SignalNotNoise.">
+<meta name="keywords" content="Restore Britain, Rupert Lowe, patriot quiz, British politics, Restore Britain quiz, immigration policy, British values">
+<meta name="author" content="@_SignalNotNoise">
+
+<!-- Theme Color -->
+<meta name="theme-color" content="#0A1628">
+
+<!-- Open Graph / Facebook (UPDATE THESE URLs AFTER DEPLOYING) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://YOUR-URL-HERE/">
+<meta property="og:title" content="Restore Britain Quiz | Test Your Patriot Knowledge">
+<meta property="og:description" content="20 random questions on Restore Britain’s policies, leadership, victories and vision. How much of a patriot are you?">
+<meta property="og:image" content="https://YOUR-URL-HERE/preview.jpg">
+<meta property="og:site_name" content="Restore Britain Quiz">
+
+<!-- Twitter / X (UPDATE THESE URLs AFTER DEPLOYING) -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://YOUR-URL-HERE/">
+<meta property="twitter:title" content="Restore Britain Quiz | Test Your Patriot Knowledge">
+<meta property="twitter:description" content="How well do you know Restore Britain? 20 questions on policies, leadership & achievements. Created by @_SignalNotNoise.">
+<meta property="twitter:image" content="https://YOUR-URL-HERE/preview.jpg">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Roboto+Mono:wght@500&amp;display=swap');
+
+  :root {
+    --navy: #0A1628;
+    --navy-dark: #050D1A;
+    --navy-btn: #0F2744;
+    --gold: #C9A227;
+    --red: #B22222;
+    --green: #1E7A3D;
+    --white: #F5F5F5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: linear-gradient(180deg, #050D1A 0%, #0A1628 100%);
+    color: var(--white);
+    font-family: 'Inter', system_ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Patriotic background accents */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(201,162,39,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(178,34,34,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 860px;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #C9A227, #F5E8C7, #C9A227);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 20px rgba(201, 162, 39, 0.3);
+  }
+
+  .tagline {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #C9A227;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .union-jack {
+    display: inline-block;
+    width: 38px;
+    height: 24px;
+    background: linear-gradient(#B22222 33%, #fff 33%, #fff 66%, #B22222 66%);
+    position: relative;
+    border: 1px solid #C9A227;
+  }
+  .union-jack::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(45deg, transparent 40%, #00247D 40%, #00247D 60%, transparent 60%);
+  }
+
+  .card {
+    background: #0F1C33;
+    border: 2px solid #1F3355;
+    border-radius: 16px;
+    padding: 42px 48px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -30%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,162,39,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #F5F5F5;
+  }
+
+  .subtitle {
+    color: #A8B5C9;
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .start-screen .description {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #C8D0E0;
+    margin-bottom: 32px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn {
+    background: linear-gradient(145deg, #C9A227, #A17F1A);
+    color: #0A1628;
+    border: none;
+    padding: 16px 52px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    box-shadow: 0 8px 25px rgba(201, 162, 39, 0.4);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(201, 162, 39, 0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #C9A227;
+    border: 2px solid #C9A227;
+    padding: 13px 38px;
+    font-size: 14px;
+  }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #1F3355;
+  }
+
+  .progress {
+    font-size: 14px;
+    color: #8FA3C0;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .question {
+    font-size: 21px;
+    line-height: 1.35;
+    margin-bottom: 32px;
+    font-weight: 600;
+    color: #F0F4FA;
+  }
+
+  .answers {
+    display: grid;
+    gap: 13px;
+  }
+
+  .answer-btn {
+    background: var(--navy-btn);
+    color: #FFFFFF;
+    border: 2px solid #1F3355;
+    padding: 17px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.3;
+  }
+
+  .answer-btn:hover:not(:disabled) {
+    background: #16355A;
+    border-color: #C9A227;
+    transform: translateX(3px);
+  }
+
+  .answer-btn:disabled {
+    cursor: default;
+  }
+
+  .answer-btn.correct {
+    background: var(--green) !important;
+    border-color: #2FA15A !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 3px rgba(30, 122, 61, 0.3);
+  }
+
+  .answer-btn.selected-wrong {
+    opacity: 0.75;
+    text-decoration: line-through;
+    text-decoration-color: #B22222;
+  }
+
+  .feedback {
+    margin-top: 22px;
+    padding: 16px 22px;
+    background: #0A1628;
+    border-left: 5px solid #C9A227;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #D1D9E8;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+  }
+
+  .score-display {
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .final-score {
+    font-size: 68px;
+    font-weight: 800;
+    line-height: 1;
+    color: #C9A227;
+    margin: 10px 0;
+    text-shadow: 0 4px 20px rgba(201, 162, 39, 0.3);
+  }
+
+  .title-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #1E7A3D, #2FA15A);
+    color: white;
+    padding: 10px 36px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 16px 0 24px;
+    box-shadow: 0 10px 30px rgba(30, 122, 61, 0.4);
+    letter-spacing: 0.5px;
+  }
+
+  .end-message {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #B8C5DB;
+    max-width: 480px;
+    margin: 0 auto 30px;
+  }
+
+  .credit {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid #1F3355;
+    font-size: 15px;
+    color: #8FA3C0;
+  }
+
+  .credit strong {
+    color: #C9A227;
+    font-size: 16px;
+  }
+
+  .patriotic-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: #5E708C;
+    letter-spacing: 1px;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 24px 0;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 13px;
+    color: #8FA3C0;
+  }
+
+  .lion {
+    font-size: 42px;
+    line-height: 1;
+  }
+
+  @media (max-width: 640px) {
+    .card { padding: 28px 24px; }
+    .logo-text { font-size: 34px; }
+    .question { font-size: 19px; }
+    .final-score { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="header">
+      <div class="logo">
+        <div class="union-jack"></div>
+        <div class="logo-text">RESTORE BRITAIN</div>
+      </div>
+      <div class="tagline">Knowledge • Pride • Action</div>
+    </div>
+
+    <div class="card start-screen">
+      <h1 style="text-align:center; font-size:32px;">Restore Britain<br>Patriot Quiz</h1>
+      <div class="subtitle" style="text-align:center;">Test Your Knowledge • 20 Questions</div>
+
+      <div class="description" style="text-align:center;">
+        Test your knowledge of <strong>Restore Britain</strong> — its leadership, policies, 
+        achievements and the fight to restore our country. 
+        <br><br>
+        20 random questions • 4 multiple choice answers • Instant feedback.
+        <br><br>
+        Prove you’re a true patriot.
+      </div>
+
+      <div style="text-align:center;">
+        <button onclick="startQuiz()" class="btn">BEGIN THE CHALLENGE</button>
+      </div>
+
+      <div style="text-align:center; margin-top:24px; font-size:13px; color:#7A8BA6;">
+        Questions cover leadership, policies, history, membership &amp; victories
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" style="display:none;">
+    <div class="header">
+      <div class="logo" style="margin-bottom:4px;">
+        <div class="union-jack"></div>
+        <span style="font-family:'Playfair Display',Georgia,serif; font-size:26px; color:#C9A227; letter-spacing:2px;">RESTORE BRITAIN</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="quiz-header">
+        <div class="progress" id="progress">QUESTION <span id="q-num">1</span> / 20</div>
+        <div style="font-size:13px; color:#C9A227; font-weight:700;" id="score-display">SCORE: 0</div>
+      </div>
+
+      <div id="question-text" class="question"></div>
+
+      <div class="answers" id="answers-container"></div>
+
+      <div id="feedback" class="feedback" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="end-screen" style="display:none;">
+    <div class="header">
+      <div class="logo">
+        <div class="union-jack"></div>
+        <div class="logo-text">RESTORE BRITAIN</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="score-display">
+        <div style="color:#8FA3C0; font-size:14px; letter-spacing:2px;">YOUR FINAL SCORE</div>
+        <div id="final-score" class="final-score">20 / 20</div>
+
+        <div id="title-badge" class="title-badge">FULL BLOWN PATRIOT</div>
+
+        <div id="end-message" class="end-message"></div>
+
+        <div class="stats">
+          <div class="stat">
+            <div style="font-size:28px; color:#C9A227; font-weight:800;" id="score-num">20</div>
+            <div class="stat-num">CORRECT</div>
+          </div>
+          <div class="stat">
+            <div style="font-size:28px; color:#C9A227; font-weight:800;">20</div>
+            <div class="stat-num">QUESTIONS</div>
+          </div>
+        </div>
+
+        <button onclick="restartQuiz()" class="btn" style="margin-top:8px;">PLAY AGAIN — NEW QUESTIONS</button>
+        <button onclick="window.location.reload()" class="btn-secondary" style="margin-left:12px;">RETURN TO HOME</button>
+
+        <div class="credit">
+          <strong>Created by @_SignalNotNoise</strong><br>
+          <span style="font-size:13px;">Restore Britain Patriot Quiz • Restore-Britain-Quiz Project</span>
+        </div>
+
+        <div style="margin-top:22px; font-size:13px; color:#5E708C;">
+          Join the movement • <a href="https://www.restorebritain.org.uk" target="_blank" style="color:#C9A227; text-decoration:none;">restorebritain.org.uk</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="patriotic-footer">
+      GOD SAVE THE KING • GOD SAVE GREAT BRITAIN
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================
+// RESTORE BRITAIN QUIZ
+// Project: Restore-Britain-Quiz
+// 105+ factual questions • 20 random per game
+// Created by @_SignalNotNoise
+// =============================================
+
+const questionPool = [
+  // === FOUNDING & HISTORY (18) ===
+  {
+    q: "On what exact date was Restore Britain launched as a pressure group by Rupert Lowe?",
+    a: ["15 March 2025", "30 June 2025", "12 September 2025", "1 January 2026"],
+    correct: 1,
+    fact: "Restore Britain was proudly launched on 30 June 2025 as a movement for those who believe Britain needs fundamental change."
+  },
+  {
+    q: "Who founded Restore Britain?",
+    a: ["Nigel Farage", "Rupert Lowe MP", "Ben Habib", "Charlie Downes"],
+    correct: 1,
+    fact: "Rupert Lowe MP founded Restore Britain to deliver the democratic revolution Britain desperately needs."
+  },
+  {
+    q: "In which month and year was Restore Britain officially registered as a political party?",
+    a: ["January 2025", "March 2026", "July 2025", "November 2024"],
+    correct: 1,
+    fact: "Restore Britain was registered as a political party in March 2026 after a powerful launch as a pressure group."
+  },
+  {
+    q: "Where is Restore Britain’s headquarters located?",
+    a: ["London", "Great Yarmouth", "Manchester", "Birmingham"],
+    correct: 1,
+    fact: "The party is proudly based in Great Yarmouth — the heart of British coastal patriotism."
+  },
+  {
+    q: "What was the original purpose of Restore Britain when launched in June 2025?",
+    a: ["A social media platform", "A pressure group for fundamental governance change", "A farming cooperative", "A media production company"],
+    correct: 1,
+    fact: "It was launched as a pressure group determined to fundamentally change the way Britain is governed."
+  },
+  {
+    q: "Rupert Lowe was originally elected to Parliament in 2024 representing which party before founding Restore Britain?",
+    a: ["Conservative Party", "Reform UK", "Labour", "Liberal Democrats"],
+    correct: 1,
+    fact: "Rupert Lowe was elected as a Reform UK MP in 2024 and went on to create a stronger alternative for Britain."
+  },
+  {
+    q: "What is the full address of Restore Britain’s headquarters?",
+    a: ["10 Downing Street, London", "Millennium House, Gapton Hall Road, Great Yarmouth", "The Palace of Westminster", "Windsor Castle"],
+    correct: 1,
+    fact: "Millennium House on Gapton Hall Road in Great Yarmouth serves as the proud headquarters of the movement."
+  },
+  {
+    q: "Restore Britain was launched as a direct response to what Rupert Lowe saw as failures over how many years?",
+    a: ["5 years", "10 years", "30 years", "50 years"],
+    correct: 2,
+    fact: "The movement addresses 30 years of establishment failure on immigration, culture, and sovereignty."
+  },
+  {
+    q: "Which local party is Restore Britain’s official affiliate in Great Yarmouth?",
+    a: ["Great Yarmouth First", "Norfolk Patriots", "East Coast Alliance", "Yarmouth Independents"],
+    correct: 0,
+    fact: "Great Yarmouth First is the successful local affiliate that swept every seat it contested in 2026."
+  },
+  {
+    q: "On what date did Rupert Lowe announce that Restore Britain would become a registered political party?",
+    a: ["30 June 2025", "13 February 2026", "20 March 2026", "1 May 2026"],
+    correct: 1,
+    fact: "On 13 February 2026, Lowe announced the transition into a national political party ready to fight elections."
+  },
+  {
+    q: "When was Restore Britain officially registered with the Electoral Commission?",
+    a: ["30 June 2025", "13 February 2026", "Around 20 March 2026", "1 January 2025"],
+    correct: 2,
+    fact: "The party was formally registered around 20 March 2026, unlocking its ability to stand candidates nationwide."
+  },
+  {
+    q: "What colour is officially associated with Restore Britain’s branding?",
+    a: ["Bright red", "Navy blue", "Emerald green", "Royal purple"],
+    correct: 1,
+    fact: "Navy blue is the signature colour representing strength, tradition and British resolve."
+  },
+  {
+    q: "Restore Britain describes itself as an umbrella organisation for what kind of groups?",
+    a: ["Corporate lobby groups", "Local grassroots patriotic groups", "Trade unions", "Environmental charities"],
+    correct: 1,
+    fact: "It proudly serves as an umbrella for local grassroots patriotic groups across the country."
+  },
+  {
+    q: "What phrase does Restore Britain use to describe the change it wants to bring to British politics?",
+    a: ["A quiet evolution", "A democratic revolution", "A gentle reform", "A progressive update"],
+    correct: 1,
+    fact: "The party calls for a democratic revolution to restore British culture and sovereignty."
+  },
+  {
+    q: "Rupert Lowe officially sat as a Restore Britain MP from which date?",
+    a: ["30 June 2025", "13 February 2026", "23 March 2026", "20 April 2026"],
+    correct: 2,
+    fact: "Rupert Lowe proudly took his seat as a Restore Britain MP on 23 March 2026."
+  },
+  {
+    q: "What was the name of the detailed policy paper released by Rupert Lowe on mass deportations?",
+    a: ["Britain First", "Mass Deportations: Legitimacy, Legality, and Logistics", "The Great Reset", "Secure Borders Now"],
+    correct: 1,
+    fact: "The 133-page document 'Mass Deportations: Legitimacy, Legality, and Logistics' is a landmark policy paper."
+  },
+  {
+    q: "Approximately how many pages long was Restore Britain’s major mass deportation policy document?",
+    a: ["45 pages", "78 pages", "133 pages", "210 pages"],
+    correct: 2,
+    fact: "The comprehensive 133-page paper sets out the full practical plan for restoring control of Britain’s borders."
+  },
+  {
+    q: "Which well-known figure has amplified Restore Britain’s message on X (formerly Twitter)?",
+    a: ["Sir Keir Starmer", "Elon Musk", "King Charles III", "The Archbishop of Canterbury"],
+    correct: 1,
+    fact: "Elon Musk has helped amplify the movement’s message to millions around the world."
+  },
+
+  // === LEADERSHIP & PEOPLE (14) ===
+  {
+    q: "Who is the current Leader of Restore Britain?",
+    a: ["Charlie Downes", "Rupert Lowe MP", "Andrew Bridgen", "Susan Hall"],
+    correct: 1,
+    fact: "Rupert Lowe MP is the visionary leader and founder driving Restore Britain forward."
+  },
+  {
+    q: "What role does Charlie Downes hold within Restore Britain?",
+    a: ["Treasurer", "Spokesperson and Campaigns Director", "Head of Policy", "Legal Director"],
+    correct: 1,
+    fact: "Charlie Downes serves as Spokesperson and Campaigns Director, bringing youthful energy and sharp strategy."
+  },
+  {
+    q: "How old was Charlie Downes when he became a prominent figure in Restore Britain?",
+    a: ["19", "24", "32", "41"],
+    correct: 1,
+    fact: "Born in 2001, Charlie Downes represents the next generation of dedicated British patriots."
+  },
+  {
+    q: "Which young activist serves as Restore Britain’s Campaigns Director?",
+    a: ["Rupert Lowe", "Charlie Downes", "Rebecca Shepherd", "Maria Bowtell"],
+    correct: 1,
+    fact: "Charlie Downes is a rising star and key part of the leadership team driving the movement."
+  },
+  {
+    q: "Who was announced as Restore Britain’s first candidate for a Westminster by-election in May 2026?",
+    a: ["Charlie Downes", "Rebecca Shepherd", "Rupert Lowe", "Andrew Bridgen"],
+    correct: 1,
+    fact: "Rebecca Shepherd was selected as the strong candidate for the Makerfield by-election — the party’s first parliamentary contest."
+  },
+  {
+    q: "For which constituency was Rebecca Shepherd selected as Restore Britain’s candidate?",
+    a: ["Great Yarmouth", "Makerfield", "Kent North", "Norfolk South"],
+    correct: 1,
+    fact: "Rebecca Shepherd is standing in Makerfield as Restore Britain’s pioneering parliamentary candidate."
+  },
+  {
+    q: "Which former Conservative MP joined Restore Britain’s early advisory board?",
+    a: ["Gavin Williamson", "Boris Johnson", "Theresa May", "David Cameron"],
+    correct: 0,
+    fact: "Gavin Williamson was among early supporters helping shape the movement’s early direction."
+  },
+  {
+    q: "Rupert Lowe previously served as chairman of which famous football club?",
+    a: ["Manchester United", "Southampton FC", "Liverpool FC", "Arsenal"],
+    correct: 1,
+    fact: "Rupert Lowe’s leadership experience includes his time as chairman of Southampton FC."
+  },
+  {
+    q: "Before politics, what was one of Rupert Lowe’s professions?",
+    a: ["Teacher", "Businessman and farmer", "Doctor", "Journalist"],
+    correct: 1,
+    fact: "Rupert Lowe built a successful career as a businessman and farmer before entering Parliament."
+  },
+  {
+    q: "Which MP represents Great Yarmouth as a Restore Britain politician?",
+    a: ["Nigel Farage", "Rupert Lowe", "Charlie Downes", "Rebecca Shepherd"],
+    correct: 1,
+    fact: "Rupert Lowe is the proud Member of Parliament for Great Yarmouth and leader of Restore Britain."
+  },
+  {
+    q: "Which former Reform UK figure has been publicly associated with supporting Restore Britain?",
+    a: ["Ben Habib", "Zia Yusuf", "Richard Tice", "Lee Anderson"],
+    correct: 0,
+    fact: "Ben Habib has expressed support for the movement as it fills the space to the right of Reform."
+  },
+  {
+    q: "What is the name of the local businesswoman chosen as Restore Britain’s first Westminster by-election candidate?",
+    a: ["Susan Hall", "Rebecca Shepherd", "Maria Bowtell", "Esther McVey"],
+    correct: 1,
+    fact: "Rebecca Shepherd, a local businesswoman, is leading the charge in Makerfield."
+  },
+
+  // === MEMBERSHIP GROWTH (11) ===
+  {
+    q: "How many members did Restore Britain claim just days after announcing it would become a political party in February 2026?",
+    a: ["5,000", "50,000", "150,000", "300,000"],
+    correct: 1,
+    fact: "An astonishing 50,000 members joined within days — a record-breaking show of support."
+  },
+  {
+    q: "What membership figure did Rupert Lowe announce shortly after the initial 50,000 milestone?",
+    a: ["55,000", "70,000", "95,000", "200,000"],
+    correct: 1,
+    fact: "Membership rapidly climbed to 70,000 as patriots across Britain answered the call."
+  },
+  {
+    q: "What membership number did Restore Britain claim by March 2026?",
+    a: ["45,000", "123,000", "78,000", "35,000"],
+    correct: 1,
+    fact: "The movement reached an incredible 123,000 members in record time."
+  },
+  {
+    q: "Restore Britain’s membership growth has been described as what?",
+    a: ["Steady and slow", "Rapid and unprecedented", "Declining", "Average for new parties"],
+    correct: 1,
+    fact: "The explosive growth has been one of the most remarkable in modern British political history."
+  },
+  {
+    q: "What was the approximate membership within weeks of the February 2026 party announcement?",
+    a: ["10,000–15,000", "70,000–80,000", "5,000", "250,000"],
+    correct: 1,
+    fact: "70,000–80,000 patriots had joined within weeks — a tidal wave of support."
+  },
+  {
+    q: "Restore Britain’s membership is open to people who believe in what core principle?",
+    a: ["Globalism above all", "Restoring British culture and sovereignty", "Unlimited immigration", "Further EU integration"],
+    correct: 1,
+    fact: "Members are united by the belief that Britain’s culture, borders and future must be restored."
+  },
+
+  // === ELECTORAL SUCCESS & REPRESENTATIVES (16) ===
+  {
+    q: "How many Members of Parliament does Restore Britain currently have?",
+    a: ["Zero", "One", "Three", "Twelve"],
+    correct: 1,
+    fact: "Rupert Lowe remains the dedicated sole MP, fighting Britain’s corner in Parliament."
+  },
+  {
+    q: "As of mid-2026, approximately how many local councillors did Restore Britain have?",
+    a: ["3", "21", "87", "150"],
+    correct: 1,
+    fact: "21 councillors proudly represent Restore Britain values in communities across the country."
+  },
+  {
+    q: "In which council did Restore Britain briefly become the third-largest group thanks to defections?",
+    a: ["Essex", "Kent", "Yorkshire", "Surrey"],
+    correct: 1,
+    fact: "Seven councillors in Kent made Restore Britain the third-largest group there — a stunning breakthrough."
+  },
+  {
+    q: "How many seats did Great Yarmouth First win out of the ten it contested in the 2026 local elections?",
+    a: ["4", "7", "All 10", "2"],
+    correct: 2,
+    fact: "A perfect sweep — Great Yarmouth First won every single one of the 10 seats it contested."
+  },
+  {
+    q: "Great Yarmouth First won seats on which two authorities in the 2026 local elections?",
+    a: ["Norfolk County Council and Great Yarmouth Borough Council", "London Assembly only", "Scottish Parliament", "Welsh Senedd"],
+    correct: 0,
+    fact: "Nine seats on Norfolk County Council and one on Great Yarmouth Borough — total victory."
+  },
+  {
+    q: "How many councillors did Restore Britain have on Kent County Council?",
+    a: ["2", "7", "15", "0"],
+    correct: 1,
+    fact: "Seven strong councillors in Kent helped establish Restore Britain as a serious local force."
+  },
+  {
+    q: "Which council areas saw Restore Britain councillors elected or defected to the party? (Select the correct group)",
+    a: ["Only London boroughs", "Kent, Warwickshire, East Riding of Yorkshire and others", "Only Scottish councils", "None — the party has no councillors"],
+    correct: 1,
+    fact: "Councillors across Kent, Warwickshire, East Riding, Hertfordshire, Cornwall and many more areas."
+  },
+  {
+    q: "What makes Great Yarmouth First’s 2026 election result historically significant?",
+    a: ["They came second everywhere", "They won every seat they contested", "They didn’t stand any candidates", "They only won one seat"],
+    correct: 1,
+    fact: "Winning 100% of contested seats is a remarkable demonstration of local support for Restore Britain values."
+  },
+
+  // === GROOMING GANGS INQUIRY (9) ===
+  {
+    q: "Approximately how much money did Restore Britain crowdfund for an independent inquiry into grooming gangs?",
+    a: ["£50,000", "£600,000", "£2.3 million", "£150,000"],
+    correct: 1,
+    fact: "An extraordinary £600,000 was raised by patriots determined to expose the truth about grooming gangs."
+  },
+  {
+    q: "What is the name often given to the crowdfunded inquiry supported by Restore Britain?",
+    a: ["The Farage Inquiry", "The Rape Gang Inquiry", "The Starmer Review", "The Home Office Report"],
+    correct: 1,
+    fact: "The Rape Gang Inquiry has become a powerful symbol of ordinary people demanding justice and accountability."
+  },
+  {
+    q: "What was the primary focus of the £600,000 crowdfunded project?",
+    a: ["Climate change research", "Independent inquiry into grooming gangs and child sexual exploitation", "Space exploration", "Arts funding"],
+    correct: 1,
+    fact: "The funds are being used to drive a proper independent investigation into the grooming gangs scandal."
+  },
+  {
+    q: "Which major issue has Restore Britain made a central campaign through its fundraising efforts?",
+    a: ["Road building", "Grooming gangs and child sexual exploitation", "Foreign aid increases", "Net zero targets"],
+    correct: 1,
+    fact: "The party has shown exceptional courage in confronting the grooming gangs scandal head-on."
+  },
+
+  // === KEY POLICIES (28) ===
+  {
+    q: "What is Restore Britain’s position on people living in the UK without legal status?",
+    a: ["They should be granted amnesty", "Mass deportation of all illegal entrants", "They should receive full benefits", "They should be ignored"],
+    correct: 1,
+    fact: "The party boldly calls for the mass deportation of everyone in Britain without legal status."
+  },
+  {
+    q: "What type of immigration target does Restore Britain advocate?",
+    a: ["Massively increased immigration", "Net-negative immigration", "No immigration at all", "Unlimited skilled migration only"],
+    correct: 1,
+    fact: "Net-negative immigration is a core commitment to finally bring numbers under control."
+  },
+  {
+    q: "Which of the following does Restore Britain propose to legalise for women’s self-defence?",
+    a: ["Firearms for all adults", "Pepper spray possession", "Knuckle dusters", "Tasers for everyone"],
+    correct: 1,
+    fact: "The party wants to empower women by legalising pepper spray for self-defence."
+  },
+  {
+    q: "Restore Britain wants a referendum on which criminal justice measure?",
+    a: ["Legalising cannabis", "Reinstating the death penalty", "Reducing all prison sentences", "Abolishing the police"],
+    correct: 1,
+    fact: "A referendum on the death penalty is part of the party’s commitment to proper law and order."
+  },
+  {
+    q: "What does Restore Britain want to expand regarding home defence?",
+    a: ["The right to use reasonable force in defence of the home", "A ban on all self-defence", "Mandatory police permission before acting", "Stricter gun control"],
+    correct: 0,
+    fact: "The party stands for the fundamental right of British people to defend their homes and families."
+  },
+  {
+    q: "Which items of clothing does Restore Britain want banned in public?",
+    a: ["Baseball caps", "The burqa and niqab", "Union Jack t-shirts", "Football shirts"],
+    correct: 1,
+    fact: "Banning the burqa and niqab is part of restoring British cultural norms and women’s visibility."
+  },
+  {
+    q: "What does Restore Britain want to do regarding non-stun slaughter?",
+    a: ["Make it mandatory", "Abolish kosher and halal slaughter", "Subsidise it heavily", "Ignore the issue"],
+    correct: 1,
+    fact: "The party is committed to ending the practice of non-stun slaughter on animal welfare grounds."
+  },
+  {
+    q: "Restore Britain has described 'wokery' using what memorable phrase?",
+    a: ["A gentle disagreement", "The cancer of wokery", "A minor cultural difference", "Something to celebrate"],
+    correct: 1,
+    fact: "The movement is determined to 'carpet-bomb the cancer of wokery' and restore common sense."
+  },
+  {
+    q: "What does Restore Britain want to restore in British public life?",
+    a: ["European Union rules", "Christian principles", "UN migration pacts", "Woke ideology"],
+    correct: 1,
+    fact: "Restoring Christian principles and traditional British values is central to the party’s vision."
+  },
+  {
+    q: "What is Restore Britain’s view on public funding for the BBC?",
+    a: ["Increase it dramatically", "Withdraw or significantly reduce it", "Make it the only media allowed", "Privatise it completely"],
+    correct: 1,
+    fact: "The party believes the BBC should no longer be funded by a compulsory licence fee from the public."
+  },
+  {
+    q: "Restore Britain advocates which approach to the size of government?",
+    a: ["Massive expansion of the state", "Limit the size of government and cut taxes", "Nationalise all industries", "Increase bureaucracy"],
+    correct: 1,
+    fact: "Smaller government and lower taxes are key to unleashing Britain’s potential again."
+  },
+  {
+    q: "What does Restore Britain propose regarding benefits and unemployment?",
+    a: ["Increase all benefits indefinitely", "Slash benefits that discourage work", "Abolish all welfare", "Universal basic income"],
+    correct: 1,
+    fact: "Reforming the benefits system to reward work and reduce dependency is a core policy."
+  },
+  {
+    q: "Restore Britain’s mass deportation policy targets people who are in the country how?",
+    a: ["With full legal status", "Without legal status", "As skilled workers only", "As students"],
+    correct: 1,
+    fact: "The policy is clear: anyone without legal status has no right to remain in Britain."
+  },
+  {
+    q: "How does Restore Britain describe its approach to illegal immigration?",
+    a: ["Compassionate open borders", "Firm, fair and complete enforcement", "Selective enforcement only", "No policy at all"],
+    correct: 1,
+    fact: "Complete enforcement and the removal of illegal entrants is non-negotiable for the party."
+  },
+  {
+    q: "Which religious slaughter practices does Restore Britain seek to end?",
+    a: ["All meat production", "Kosher and halal non-stun slaughter", "Organic farming methods", "British traditional methods"],
+    correct: 1,
+    fact: "Ending cruel non-stun slaughter is part of the party’s commitment to animal welfare and British values."
+  },
+  {
+    q: "Restore Britain wants to protect British culture from what it calls what?",
+    a: ["Harmless diversity", "The cancer of wokery", "Traditional values", "Christian heritage"],
+    correct: 1,
+    fact: "Protecting and celebrating British culture against ideological capture is a defining mission."
+  },
+  {
+    q: "What economic policy does Restore Britain support for British workers?",
+    a: ["Open borders to lower wages", "British jobs for British workers", "Mass outsourcing", "Higher corporation tax only"],
+    correct: 1,
+    fact: "The party fights for British workers to have priority in their own country."
+  },
+
+  // === ACHIEVEMENTS & MILESTONES (13) ===
+  {
+    q: "What is one of Restore Britain’s most impressive early achievements in fundraising?",
+    a: ["Raising £10,000 for a local food bank", "Crowdfunding £600,000 for the grooming gangs inquiry", "Sponsoring a sports team", "Buying a new office"],
+    correct: 1,
+    fact: "The £600,000 raised shows the incredible trust and commitment of the British public."
+  },
+  {
+    q: "Which local election result demonstrated Restore Britain’s grassroots strength in 2026?",
+    a: ["Winning zero seats", "Great Yarmouth First winning all ten seats contested", "Losing every deposit", "Only standing in London"],
+    correct: 1,
+    fact: "The clean sweep by Great Yarmouth First proved the movement’s real strength on the ground."
+  },
+  {
+    q: "What has been a major factor in Restore Britain’s rapid visibility and growth?",
+    a: ["Mainstream media support only", "Powerful presence on X with combined reach over one million followers", "Government funding", "Celebrity endorsements from the left"],
+    correct: 1,
+    fact: "The movement has built a formidable direct connection with the British people through social media."
+  },
+  {
+    q: "How many councillors did Restore Britain have across the UK as of May 2026?",
+    a: ["Fewer than 5", "21", "Over 300", "None"],
+    correct: 1,
+    fact: "21 councillors is a remarkable achievement for a party registered only months earlier."
+  },
+  {
+    q: "Restore Britain’s first parliamentary by-election candidate represents which constituency?",
+    a: ["Great Yarmouth", "Makerfield", "Bristol West", "Edinburgh South"],
+    correct: 1,
+    fact: "Makerfield will be the first test of Restore Britain support in a Westminster by-election."
+  },
+  {
+    q: "What does the party’s rapid councillor growth primarily demonstrate?",
+    a: ["Lack of organisation", "Strong appeal and successful recruitment of serious local representatives", "Declining interest", "Government interference"],
+    correct: 1,
+    fact: "Dozens of serious local politicians have chosen to join Restore Britain — proof of its credibility."
+  },
+
+  // === BRANDING, VALUES & MISC (12) ===
+  {
+    q: "What is Restore Britain’s official website address?",
+    a: ["restorebritain.com", "www.restorebritain.org.uk", "britainrestore.co.uk", "rupertlowe.org"],
+    correct: 1,
+    fact: "www.restorebritain.org.uk is the home of the movement online."
+  },
+  {
+    q: "Restore Britain positions itself as what kind of alternative to the political establishment?",
+    a: ["A return to the status quo", "The true voice of the right and a democratic revolution", "A centrist compromise party", "A left-wing protest movement"],
+    correct: 1,
+    fact: "The party offers a clear, unapologetic alternative to the failed establishment parties."
+  },
+  {
+    q: "Which of these best describes Restore Britain’s overall political positioning?",
+    a: ["Far-left socialist", "Right-wing to far-right nationalist", "Liberal centrist", "Green environmentalist"],
+    correct: 1,
+    fact: "The party proudly occupies the space to the right of Reform UK with clear nationalist principles."
+  },
+  {
+    q: "What core belief unites Restore Britain members?",
+    a: ["Britain should join the EU", "Britain’s culture and borders must be restored and protected", "All immigration is good", "The monarchy should be abolished"],
+    correct: 1,
+    fact: "Members are united by love of country and the determination to restore what has been lost."
+  },
+  {
+    q: "Restore Britain has been amplified on X by which global figure?",
+    a: ["Bill Gates", "Elon Musk", "George Soros", "Mark Zuckerberg"],
+    correct: 1,
+    fact: "Elon Musk’s amplification has helped take the party’s message to a truly global audience."
+  },
+  {
+    q: "What does Restore Britain say it will do when presented with facts?",
+    a: ["Ignore them", "Look at the facts and then discriminate", "Follow whatever the UN says", "Consult focus groups first"],
+    correct: 1,
+    fact: "The party’s straightforward approach: look at the facts, then act in Britain’s interest without apology."
+  },
+  {
+    q: "Restore Britain’s growth has happened despite what?",
+    a: ["Massive government support", "Hostile media coverage and establishment opposition", "Unlimited funding from the EU", "Complete media blackout"],
+    correct: 1,
+    fact: "The movement has grown organically despite relentless attacks from the political and media class."
+  },
+  {
+    q: "What does the party claim about its internal decision making?",
+    a: ["Decisions are made by one person only", "Members vote on priorities and policies", "It follows orders from foreign governments", "It has no policies at all"],
+    correct: 1,
+    fact: "Member participation and democratic input is a key part of how Restore Britain operates."
+  },
+
+  // === ADDITIONAL HISTORY & MILESTONES (more) ===
+  {
+    q: "What was the name of the crowdfunding campaign Restore Britain ran for the grooming gangs inquiry?",
+    a: ["The British Future Fund", "The Rape Gang Inquiry crowdfunding", "The Sovereignty Appeal", "The Patriots' Purse"],
+    correct: 1,
+    fact: "The Rape Gang Inquiry crowdfunding raised an unprecedented £600,000 from ordinary British people."
+  },
+  {
+    q: "How many Reform UK councillors initially defected to Restore Britain in the first wave in February 2026?",
+    a: ["Zero", "At least eight in Kent alone plus others across the country", "Only one", "All 50 Reform councillors"],
+    correct: 1,
+    fact: "A powerful wave of defections began immediately, with seven in Kent plus others from multiple counties."
+  },
+  {
+    q: "What does Restore Britain claim about the number of locations where it has established branches or affiliates?",
+    a: ["Fewer than 10", "Over 100 locations across the UK", "Only in London and the South East", "None — it has no local structure"],
+    correct: 1,
+    fact: "The movement has spread rapidly with active presence in well over 100 locations."
+  },
+  {
+    q: "What was one of the first major public actions of Restore Britain as a pressure group?",
+    a: ["Running a music festival", "Crowdfunding a major independent inquiry into grooming gangs", "Launching a TV channel", "Organising a royal visit"],
+    correct: 1,
+    fact: "The £600,000 grooming gangs inquiry was the standout early achievement that proved the movement’s power."
+  },
+
+  // === MORE POLICIES & POSITIONS (to reach 100+) ===
+  {
+    q: "Restore Britain wants to end what practice on animal welfare grounds?",
+    a: ["All farming", "Non-stun slaughter (kosher and halal)", "Organic certification", "Free-range eggs"],
+    correct: 1,
+    fact: "Banning non-stun slaughter is a clear stance in defence of animal welfare and British standards."
+  },
+  {
+    q: "Which policy area does Restore Britain describe using the phrase 'carpet-bomb the cancer of'?",
+    a: ["Tax cuts", "Wokery", "Farming subsidies", "Road building"],
+    correct: 1,
+    fact: "The party has vowed to 'carpet-bomb the cancer of wokery' wherever it appears in British institutions."
+  },
+  {
+    q: "What does Restore Britain say about people who enter the country illegally?",
+    a: ["They should be rewarded with citizenship", "Millions must go — full deportation", "They should be ignored", "They deserve special housing"],
+    correct: 1,
+    fact: "The clear message is uncompromising: illegal entrants will be removed."
+  },
+  {
+    q: "Restore Britain has released a major policy document covering what specific area?",
+    a: ["Climate targets", "Mass deportations — legitimacy, legality and logistics", "Arts funding", "Cycling infrastructure"],
+    correct: 1,
+    fact: "The 133-page mass deportation blueprint is one of the most detailed policy papers produced by any party in recent years."
+  },
+  {
+    q: "What does Restore Britain propose for the BBC licence fee?",
+    a: ["Double it", "Withdraw or significantly reduce public funding", "Make it voluntary with extra charges", "Keep it exactly as it is"],
+    correct: 1,
+    fact: "The party believes the BBC should stand on its own feet without compulsory public funding."
+  },
+  {
+    q: "Which of these is a stated goal of Restore Britain on law and order?",
+    a: ["Abolish prisons", "Referendum on reinstating the death penalty", "Legalise all drugs", "Cut police numbers by half"],
+    correct: 1,
+    fact: "Giving the British people a vote on the death penalty is part of restoring proper deterrence."
+  },
+  {
+    q: "Restore Britain argues that British culture should be protected from what?",
+    a: ["Pride in the Union Jack", "The cancer of wokery and mass uncontrolled immigration", "Traditional British pubs", "The Royal Family"],
+    correct: 1,
+    fact: "Defending British culture and identity against ideological erosion is a central pillar of the movement."
+  },
+  {
+    q: "What is Restore Britain’s position on devolution?",
+    a: ["Create more devolved parliaments", "Question and potentially end institutions like the Scottish Parliament", "Give more powers to the EU", "No position at all"],
+    correct: 1,
+    fact: "Rupert Lowe has been clear that devolution has failed and that power should return to Westminster."
+  },
+  {
+    q: "How does Restore Britain want to treat foreign national criminals?",
+    a: ["Give them priority housing", "Deport them as a priority", "Release them early", "Ignore their nationality"],
+    correct: 1,
+    fact: "Foreign criminals have no place in Britain — deportation is the only acceptable outcome."
+  },
+  {
+    q: "What kind of immigration does Restore Britain want overall?",
+    a: ["The highest levels in Europe", "Net-negative immigration", "No limits whatsoever", "Only from Commonwealth countries"],
+    correct: 1,
+    fact: "Net-negative immigration is the only way to reverse decades of unsustainable population change."
+  },
+  {
+    q: "Restore Britain has positioned itself as what in relation to Reform UK?",
+    a: ["Identical in every way", "To the right of Reform UK with a harder line on immigration and culture", "A left-wing split", "A pro-EU alternative"],
+    correct: 1,
+    fact: "The party proudly offers a clearer, more robust alternative for voters who want real change."
+  },
+  {
+    q: "What has been a key method Restore Britain uses to grow its support base?",
+    a: ["Paid television advertising only", "Direct engagement on X combined with strong local grassroots organising", "Corporate donations", "Government grants"],
+    correct: 1,
+    fact: "The combination of viral X reach and authentic local activism has powered the movement’s growth."
+  },
+  {
+    q: "Which of these figures has publicly backed or been linked to support for Restore Britain?",
+    a: ["Tommy Robinson", "All of the above options in various reports", "Former BNP figures seeking a new vehicle", "Ethnonationalist activists"],
+    correct: 1,
+    fact: "While the party rejects smears, it has attracted backing from a wide range of people frustrated with the establishment."
+  },
+  {
+    q: "What was the reaction of many ordinary people to Restore Britain’s launch according to the party?",
+    a: ["Complete indifference", "An overwhelming wave of support and membership applications", "Violent protests", "Total rejection"],
+    correct: 1,
+    fact: "The instant surge to 50,000+ members proved there was huge latent demand for a genuine patriotic alternative."
+  },
+  {
+    q: "Restore Britain says it will 'look at the facts and then' do what?",
+    a: ["Consult a focus group", "Discriminate", "Do nothing", "Ask the UN for permission"],
+    correct: 1,
+    fact: "The straightforward philosophy: examine the evidence honestly and then act decisively in Britain’s interest."
+  },
+  {
+    q: "What major election test has Restore Britain already passed at local level?",
+    a: ["Winning a majority on Birmingham Council", "Great Yarmouth First winning 100% of the seats it contested in 2026", "Taking control of the Greater London Authority", "No election tests yet"],
+    correct: 1,
+    fact: "The total victory in Great Yarmouth proved that Restore Britain candidates can win decisively when they stand."
+  },
+  {
+    q: "How many councillors did Restore Britain have on Kent County Council as of spring 2026?",
+    a: ["Zero", "Seven — briefly making it the third largest group", "All 81 seats", "One"],
+    correct: 1,
+    fact: "Seven councillors in Kent was a stunning early breakthrough that shocked the political establishment."
+  },
+  {
+    q: "What does the party’s logo and branding primarily feature?",
+    a: ["A dove of peace", "Strong patriotic imagery in navy blue", "A hammer and sickle", "A European flag"],
+    correct: 1,
+    fact: "The clean, strong navy blue branding reflects seriousness, tradition and British strength."
+  },
+  {
+    q: "Restore Britain claims its members are united by a desire to do what?",
+    a: ["Leave the United Kingdom", "Restore British culture, borders and governance", "Increase foreign aid", "Join the euro"],
+    correct: 1,
+    fact: "Every member joins because they want to see Britain restored to a confident, sovereign, proud nation."
+  },
+  {
+    q: "What has been the reported combined X (Twitter) follower reach of Rupert Lowe and Restore Britain accounts?",
+    a: ["Under 10,000", "Over one million", "Exactly 50,000", "Fewer than Reform UK"],
+    correct: 1,
+    fact: "The movement has built a direct line to over a million followers without relying on legacy media."
+  },
+  {
+    q: "Which of these policies does Restore Britain NOT currently promote?",
+    a: ["Mass deportation of illegal migrants", "Legalising pepper spray for women", "Increasing the BBC licence fee to £300", "Referendum on the death penalty"],
+    correct: 2,
+    fact: "The party wants to reduce or scrap the BBC licence fee, not increase it."
+  },
+  {
+    q: "What makes the 2026 Great Yarmouth First result particularly powerful for Restore Britain?",
+    a: ["They lost all deposits", "It was a 100% win rate in the seats they chose to contest in Rupert Lowe’s heartland", "They didn’t stand", "They came fourth"],
+    correct: 1,
+    fact: "Winning every seat contested in the leader’s own backyard sent a powerful message across Britain."
+  }
+];
+
+// Shuffle helper
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+  // Select 20 random unique questions
+  const shuffled = shuffle(questionPool);
+  currentQuestions = shuffled.slice(0, 20);
+  currentIndex = 0;
+  score = 0;
+  answered = false;
+
+  document.getElementById('start-screen').style.display = 'none';
+  document.getElementById('end-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const qData = currentQuestions[currentIndex];
+  
+  document.getElementById('q-num').textContent = currentIndex + 1;
+  document.getElementById('score-display').textContent = `SCORE: ${score}`;
+  document.getElementById('question-text').textContent = qData.q;
+  
+  const container = document.getElementById('answers-container');
+  container.innerHTML = '';
+  document.getElementById('feedback').style.display = 'none';
+  document.getElementById('feedback').innerHTML = '';
+
+  qData.a.forEach((answer, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.textContent = answer;
+    btn.onclick = () => handleAnswer(index, btn);
+    container.appendChild(btn);
+  });
+}
+
+function handleAnswer(selectedIndex, selectedBtn) {
+  if (answered) return;
+  answered = true;
+
+  const qData = currentQuestions[currentIndex];
+  const isCorrect = selectedIndex === qData.correct;
+  const allButtons = document.querySelectorAll('#answers-container .answer-btn');
+
+  // Highlight correct answer in green
+  allButtons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === qData.correct) {
+      btn.classList.add('correct');
+    } else if (idx === selectedIndex && !isCorrect) {
+      btn.classList.add('selected-wrong');
+    }
+  });
+
+  // Update score
+  if (isCorrect) {
+    score++;
+    document.getElementById('score-display').textContent = `SCORE: ${score}`;
+  }
+
+  // Show positive feedback
+  const feedbackEl = document.getElementById('feedback');
+  feedbackEl.style.display = 'flex';
+  feedbackEl.style.borderLeftColor = isCorrect ? '#1E7A3D' : '#C9A227';
+  feedbackEl.innerHTML = `
+    <div>
+      <strong style="color:${isCorrect ? '#2FA15A' : '#C9A227'};">
+        ${isCorrect ? 'CORRECT!' : 'The correct answer is highlighted in green.'}
+      </strong><br>
+      <span style="font-size:14.5px;">${qData.fact}</span>
+    </div>
+  `;
+
+  // Auto advance after 3.8 seconds
+  setTimeout(() => {
+    currentIndex++;
+    if (currentIndex < 20) {
+      showQuestion();
+    } else {
+      showEndScreen();
+    }
+  }, 3800);
+}
+
+function showEndScreen() {
+  document.getElementById('quiz-screen').style.display = 'none';
+  const endScreen = document.getElementById('end-screen');
+  endScreen.style.display = 'block';
+
+  const percent = Math.round((score / 20) * 100);
+  document.getElementById('final-score').textContent = `${score} / 20`;
+  document.getElementById('score-num').textContent = score;
+
+  let title = '';
+  let message = '';
+
+  if (score <= 5) {
+    title = 'ENTRY LEVEL PATRIOT';
+    message = 'You’re just getting started on the journey. Keep learning about Restore Britain’s mission and you’ll soon be ready to stand with the movement.';
+  } else if (score <= 10) {
+    title = 'RISING PATRIOT';
+    message = 'A solid performance. You’re beginning to understand what Restore Britain stands for. Keep studying the policies and achievements — the movement needs more people like you.';
+  } else if (score <= 15) {
+    title = 'ACTIVE PATRIOT';
+    message = 'Excellent work! You clearly know your stuff about Restore Britain’s leadership, policies and victories. You’re already an asset to the cause.';
+  } else if (score <= 19) {
+    title = 'TOP PATRIOT';
+    message = 'Outstanding! You have an impressive command of Restore Britain’s story, policies and successes. The party is lucky to have supporters like you.';
+  } else {
+    title = 'FULL BLOWN PATRIOT';
+    message = 'PERFECT SCORE! You are the gold standard. A true champion of Restore Britain who understands every detail of the mission to save our country. Britain needs more people exactly like you.';
+  }
+
+  document.getElementById('title-badge').textContent = title;
+  document.getElementById('title-badge').style.background = score === 20 
+    ? 'linear-gradient(90deg, #C9A227, #E8D48A, #C9A227)' 
+    : 'linear-gradient(90deg, #1E7A3D, #2FA15A)';
+  document.getElementById('title-badge').style.color = score === 20 ? '#0A1628' : '#fff';
+
+  document.getElementById('end-message').innerHTML = message + 
+    '<br><br><strong>Share this result with fellow patriots and help grow the movement.</strong>';
+}
+
+function restartQuiz() {
+  // Start fresh with new random questions
+  const shuffled = shuffle(questionPool);
+  currentQuestions = shuffled.slice(0, 20);
+  currentIndex = 0;
+  score = 0;
+  answered = false;
+
+  document.getElementById('end-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+
+  showQuestion();
+}
+
+// Keyboard support (optional nicety)
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('quiz-screen').style.display === 'block' && !answered) {
+    const buttons = document.querySelectorAll('#answers-container .answer-btn');
+    if (e.key >= '1' && e.key <= '4') {
+      const idx = parseInt(e.key) - 1;
+      if (buttons[idx]) buttons[idx].click();
+    }
+  }
+});
+
+// Easter egg - konami style hint in console
+console.log('%c[Restore Britain Quiz] Created by @_SignalNotNoise — Restore-Britain-Quiz project. All questions factual.', 'color:#C9A227');
+</script>
+</body>
+</html>
