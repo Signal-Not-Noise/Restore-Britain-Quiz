@@ -8,18 +8,22 @@
 
   // ---------- Level configuration (from design) ----------
   const LEVELS = [
+    // Every round always uses 12 letters (4 vowels + 8 consonants)
     // minValid = minimum EVERYDAY words that must be formable before a round starts
-    { level: 1, wordLength: 4, letterMin: 9, letterMax: 10, minValid: 12 },
-    { level: 2, wordLength: 5, letterMin: 10, letterMax: 11, minValid: 10 },
-    { level: 3, wordLength: 6, letterMin: 10, letterMax: 11, minValid: 8 },
-    { level: 4, wordLength: 7, letterMin: 11, letterMax: 12, minValid: 6 },
-    { level: 5, wordLength: 8, letterMin: 12, letterMax: 13, minValid: 5 },
+    { level: 1, wordLength: 4, minValid: 12 },
+    { level: 2, wordLength: 5, minValid: 10 },
+    { level: 3, wordLength: 6, minValid: 8 },
+    { level: 4, wordLength: 7, minValid: 6 },
+    { level: 5, wordLength: 8, minValid: 5 },
   ];
 
   const ROUND_SECONDS = 120;
+  const RACK_SIZE = 12;
+  const RACK_VOWELS = 4;       // always exactly 4 vowels
+  const RACK_CONSONANTS = 8;   // always exactly 8 ordinary (consonant) letters
   const VOWELS = 'AEIOU';
-  // High-value pad letters (Countdown / Scrabble-friendly) — never pad with Q/X/Z/J
-  const PAD_LETTERS = 'EEAARRIIOOTTNNSSLDUHCMGPB';
+  // High-value pad consonants (Countdown / Scrabble-friendly) — never pad with Q/X/Z/J
+  const PAD_CONSONANTS = 'RRSS TTNNLLDDCCMMPPHHBBGGWWYYFFKK'.replace(/\s/g, '');
   const VOWEL_WEIGHTS = { A: 10, E: 14, I: 8, O: 8, U: 3 };
   const CONSONANT_WEIGHTS = {
     B: 2, C: 3, D: 5, F: 2, G: 3, H: 3, L: 6,
@@ -226,95 +230,147 @@
     return arr;
   }
 
-  function ensureVowels(counts, size) {
-    const minVowels = Math.ceil(size * 0.35);
-    let vowelN = 0;
-    for (const ch of VOWELS) vowelN += counts[ch] || 0;
-    let guard = 0;
-    while (vowelN < minVowels && guard < 30) {
-      guard++;
-      // Prefer converting a low-value consonant if over size would result from add
-      const cons = Object.keys(counts).filter(
-        (c) => !VOWELS.includes(c) && counts[c] > 0
-      );
-      if (cons.length && totalLetters(counts) >= size) {
-        // swap one consonant instance for a vowel
-        const victim = cons[Math.floor(Math.random() * cons.length)];
-        counts[victim]--;
-        if (counts[victim] <= 0) delete counts[victim];
-        const v = weightedPick(VOWEL_WEIGHTS);
-        counts[v] = (counts[v] || 0) + 1;
-        vowelN++;
-      } else {
-        const v = weightedPick(VOWEL_WEIGHTS);
-        counts[v] = (counts[v] || 0) + 1;
-        vowelN++;
-      }
-    }
-    return counts;
+  function isVowel(ch) {
+    return VOWELS.includes(String(ch).toUpperCase());
   }
 
-  function padCountsToSize(counts, size) {
-    counts = { ...counts };
-    let guard = 0;
-    while (totalLetters(counts) < size && guard < 80) {
-      guard++;
-      const ch = PAD_LETTERS[Math.floor(Math.random() * PAD_LETTERS.length)];
-      if (!VOWELS.includes(ch) && (counts[ch] || 0) >= 3) continue;
-      // Avoid more than 2 of same vowel usually, allow 3 for E
-      if (VOWELS.includes(ch) && (counts[ch] || 0) >= (ch === 'E' ? 3 : 2)) {
-        if (Math.random() < 0.7) continue;
-      }
-      counts[ch] = (counts[ch] || 0) + 1;
+  function countSide(counts, wantVowel) {
+    let n = 0;
+    for (const [ch, c] of Object.entries(counts)) {
+      if (isVowel(ch) === wantVowel) n += c;
     }
-    // If still short, force E/A/R/S/T
-    const force = 'EARST';
-    let fi = 0;
-    while (totalLetters(counts) < size && fi < 40) {
-      const ch = force[fi % force.length];
-      if (!VOWELS.includes(ch) && (counts[ch] || 0) >= 3) {
-        fi++;
-        continue;
-      }
-      counts[ch] = (counts[ch] || 0) + 1;
-      fi++;
-    }
-    return ensureVowels(counts, size);
+    return n;
   }
 
   /**
-   * If multiset is larger than size, drop letters that are not required
-   * to keep as many seed words as possible formable.
+   * Drop one letter of a given type (vowel or consonant), preferring to keep seed words formable.
    */
-  function shrinkCounts(counts, size, seedWords) {
-    counts = { ...counts };
-    // Priority: never drop a letter if it would break ALL seeds — try optional pads first
-    while (totalLetters(counts) > size) {
-      // Find a letter we can reduce while keeping max number of seeds
-      let bestCh = null;
-      let bestKept = -1;
-      const candidates = Object.keys(counts).filter((c) => counts[c] > 0);
-      for (const ch of candidates) {
-        // Don't strip below 0
-        counts[ch]--;
-        let kept = 0;
-        for (const w of seedWords) {
-          if (canFormFrom(w, counts)) kept++;
-        }
-        counts[ch]++; // restore
-        if (kept > bestKept) {
-          bestKept = kept;
-          bestCh = ch;
-        } else if (kept === bestKept && bestCh) {
-          // Prefer dropping rarer / less useful letters
-          const rare = 'QJXZKVW';
-          if (rare.includes(ch) && !rare.includes(bestCh)) bestCh = ch;
-        }
+  function dropOneOfType(counts, wantVowel, seedWords) {
+    const candidates = Object.keys(counts).filter(
+      (ch) => counts[ch] > 0 && isVowel(ch) === wantVowel
+    );
+    if (!candidates.length) return false;
+
+    let bestCh = null;
+    let bestKept = -1;
+    const rare = 'QJXZKVWYF';
+
+    for (const ch of candidates) {
+      counts[ch]--;
+      let kept = 0;
+      for (const w of seedWords || []) {
+        if (canFormFrom(w, counts)) kept++;
       }
-      if (!bestCh) break;
-      counts[bestCh]--;
-      if (counts[bestCh] <= 0) delete counts[bestCh];
+      counts[ch]++; // restore
+
+      if (kept > bestKept) {
+        bestKept = kept;
+        bestCh = ch;
+      } else if (kept === bestKept && bestCh) {
+        if (rare.includes(ch) && !rare.includes(bestCh)) bestCh = ch;
+      }
     }
+
+    if (!bestCh) bestCh = candidates[0];
+    counts[bestCh]--;
+    if (counts[bestCh] <= 0) delete counts[bestCh];
+    return true;
+  }
+
+  function addVowel(counts) {
+    // Prefer E/A; avoid more than 2 of same vowel except E (up to 3)
+    let guard = 0;
+    while (guard < 20) {
+      guard++;
+      const v = weightedPick(VOWEL_WEIGHTS);
+      const max = v === 'E' ? 3 : 2;
+      if ((counts[v] || 0) >= max) continue;
+      counts[v] = (counts[v] || 0) + 1;
+      return;
+    }
+    counts.E = (counts.E || 0) + 1;
+  }
+
+  function addConsonant(counts) {
+    let guard = 0;
+    while (guard < 40) {
+      guard++;
+      const ch =
+        Math.random() < 0.75
+          ? PAD_CONSONANTS[Math.floor(Math.random() * PAD_CONSONANTS.length)]
+          : weightedPick(CONSONANT_WEIGHTS);
+      if ((counts[ch] || 0) >= 3) continue; // max 3 identical consonants
+      counts[ch] = (counts[ch] || 0) + 1;
+      return;
+    }
+    // Force R/S/T/N/L
+    for (const ch of 'RSTNL') {
+      if ((counts[ch] || 0) < 3) {
+        counts[ch] = (counts[ch] || 0) + 1;
+        return;
+      }
+    }
+    counts.R = (counts.R || 0) + 1;
+  }
+
+  /**
+   * Force every rack to exactly: 4 vowels + 8 consonants = 12 letters.
+   * Trims/pads while trying to preserve formable seed words.
+   */
+  function forceFixedComposition(seedCounts, seedWords) {
+    const counts = {};
+    for (const [ch, n] of Object.entries(seedCounts || {})) {
+      const up = String(ch).toUpperCase();
+      if (up < 'A' || up > 'Z') continue;
+      counts[up] = (counts[up] || 0) + n;
+    }
+
+    // Cap identical consonants at 3
+    for (const ch of Object.keys(counts)) {
+      if (!isVowel(ch) && counts[ch] > 3) counts[ch] = 3;
+    }
+
+    // Trim excess vowels / consonants
+    let guard = 0;
+    while (countSide(counts, true) > RACK_VOWELS && guard < 40) {
+      guard++;
+      if (!dropOneOfType(counts, true, seedWords)) break;
+    }
+    guard = 0;
+    while (countSide(counts, false) > RACK_CONSONANTS && guard < 40) {
+      guard++;
+      if (!dropOneOfType(counts, false, seedWords)) break;
+    }
+
+    // Pad up to exact counts
+    guard = 0;
+    while (countSide(counts, true) < RACK_VOWELS && guard < 20) {
+      guard++;
+      addVowel(counts);
+    }
+    guard = 0;
+    while (countSide(counts, false) < RACK_CONSONANTS && guard < 40) {
+      guard++;
+      addConsonant(counts);
+    }
+
+    // Safety: if still off (e.g. seed had only vowels), force balance
+    guard = 0;
+    while (
+      (countSide(counts, true) !== RACK_VOWELS ||
+        countSide(counts, false) !== RACK_CONSONANTS) &&
+      guard < 60
+    ) {
+      guard++;
+      const vN = countSide(counts, true);
+      const cN = countSide(counts, false);
+      if (vN > RACK_VOWELS) dropOneOfType(counts, true, seedWords);
+      else if (cN > RACK_CONSONANTS) dropOneOfType(counts, false, seedWords);
+      else if (vN < RACK_VOWELS) addVowel(counts);
+      else if (cN < RACK_CONSONANTS) addConsonant(counts);
+      else break;
+    }
+
     return counts;
   }
 
@@ -325,48 +381,26 @@
     return copy.slice(0, Math.min(n, copy.length));
   }
 
-  function finalizeRack(counts, size, wordLength, minCommon) {
-    // Normalize size
-    let c = { ...counts };
-    if (totalLetters(c) > size) {
-      // shrink without seed preference for pad-only shrink
-      while (totalLetters(c) > size) {
-        const keys = Object.keys(c);
-        // drop rare first
-        keys.sort((a, b) => {
-          const rare = 'QJXZKVWYF';
-          return (rare.includes(b) ? 1 : 0) - (rare.includes(a) ? 1 : 0);
-        });
-        const ch = keys[0];
-        c[ch]--;
-        if (c[ch] <= 0) delete c[ch];
-      }
-    }
-    c = padCountsToSize(c, size);
-    // Hard cap consonants at 3
-    for (const ch of Object.keys(c)) {
-      if (!VOWELS.includes(ch) && c[ch] > 3) c[ch] = 3;
-    }
-    // Fix size after cap
-    c = padCountsToSize(c, size);
-    while (totalLetters(c) > size) {
-      const keys = Object.keys(c).filter((k) => !VOWELS.includes(k) || (c[k] > 1));
-      const ch = keys[Math.floor(Math.random() * keys.length)] || Object.keys(c)[0];
-      c[ch]--;
-      if (c[ch] <= 0) delete c[ch];
-    }
-
+  function finalizeRack(seedCounts, wordLength, minCommon, seedWords) {
+    const c = forceFixedComposition(seedCounts, seedWords || []);
     const letters = shuffleInPlace(countsToLetters(c));
-    if (letters.length !== size) {
-      // Exact size fix
-      while (letters.length < size) letters.push('E');
-      while (letters.length > size) letters.pop();
-    }
 
-    const common = enumerateCommonWords(letters, wordLength);
-    const allValid = enumerateValidWords(letters, wordLength);
+    // Absolute guarantee of 12 / 4 / 8
+    const vowels = letters.filter(isVowel);
+    const cons = letters.filter((ch) => !isVowel(ch));
+    while (vowels.length > RACK_VOWELS) vowels.pop();
+    while (cons.length > RACK_CONSONANTS) cons.pop();
+    while (vowels.length < RACK_VOWELS) vowels.push(weightedPick(VOWEL_WEIGHTS));
+    while (cons.length < RACK_CONSONANTS) {
+      const ch = PAD_CONSONANTS[Math.floor(Math.random() * PAD_CONSONANTS.length)];
+      cons.push(ch);
+    }
+    const finalLetters = shuffleInPlace(vowels.concat(cons));
+
+    const common = enumerateCommonWords(finalLetters, wordLength);
+    const allValid = enumerateValidWords(finalLetters, wordLength);
     return {
-      letters,
+      letters: finalLetters,
       commonWords: common,
       validWords: allValid,
       commonCount: common.length,
@@ -375,28 +409,22 @@
   }
 
   /**
-   * Generate a playable letter set that always contains plenty of everyday words.
-   * Seeds from COMMON words via multiset-max merge so those words stay formable.
+   * Generate a playable letter set: always 12 tiles (4 vowels + 8 consonants),
+   * seeded from common words so everyday answers exist.
    */
   function generateLetterSet(cfg) {
-    const size =
-      cfg.letterMin +
-      Math.floor(Math.random() * (cfg.letterMax - cfg.letterMin + 1));
     const commonPool = COMMON_BY_LEN[cfg.wordLength] || [];
-    const minCommon = cfg.minValid; // require everyday words, not obscure ones
+    const minCommon = cfg.minValid;
     let best = null;
 
-    // --- Primary: merge 3–5 common words (guarantees formable everyday words) ---
+    // --- Primary: merge 3–5 common words ---
     for (let attempt = 0; attempt < 100; attempt++) {
       const nSeeds = attempt < 40 ? 4 : attempt < 70 ? 5 : 3;
       const seeds = pickRandomUnique(commonPool, nSeeds);
       if (seeds.length < 2) break;
 
-      let counts = multisetMaxMerge(seeds);
-      if (totalLetters(counts) > size) {
-        counts = shrinkCounts(counts, size, seeds);
-      }
-      const rack = finalizeRack(counts, size, cfg.wordLength, minCommon);
+      const counts = multisetMaxMerge(seeds);
+      const rack = finalizeRack(counts, cfg.wordLength, minCommon, seeds);
       if (!best || rack.commonCount > best.commonCount) best = rack;
       if (rack.ok) {
         return {
@@ -407,19 +435,12 @@
       }
     }
 
-    // --- Secondary: one strong common seed + heavy ETAOIN pad ---
+    // --- Secondary: 2 common seeds ---
     for (let attempt = 0; attempt < 60; attempt++) {
       const seeds = pickRandomUnique(commonPool, 2);
       if (!seeds.length) break;
-      let counts = multisetMaxMerge(seeds);
-      // Inject extra high-frequency letters early
-      for (const ch of 'EARSTNL') {
-        if (totalLetters(counts) >= size) break;
-        if (!VOWELS.includes(ch) && (counts[ch] || 0) >= 2) continue;
-        counts[ch] = (counts[ch] || 0) + 1;
-      }
-      if (totalLetters(counts) > size) counts = shrinkCounts(counts, size, seeds);
-      const rack = finalizeRack(counts, size, cfg.wordLength, minCommon);
+      const counts = multisetMaxMerge(seeds);
+      const rack = finalizeRack(counts, cfg.wordLength, minCommon, seeds);
       if (!best || rack.commonCount > best.commonCount) best = rack;
       if (rack.ok) {
         return {
@@ -430,12 +451,11 @@
       }
     }
 
-    // --- Tertiary: known fertile racks (Countdown classics) ---
+    // --- Tertiary: fertile base racks ---
     const fertile = FERTILE_RACKS[cfg.wordLength] || FERTILE_RACKS.default;
     for (const base of fertile) {
-      let counts = letterCounts(base.split(''));
-      if (totalLetters(counts) > size) counts = shrinkCounts(counts, size, []);
-      const rack = finalizeRack(counts, size, cfg.wordLength, Math.min(minCommon, 5));
+      const counts = letterCounts(base.split(''));
+      const rack = finalizeRack(counts, cfg.wordLength, Math.min(minCommon, 5), []);
       if (!best || rack.commonCount > best.commonCount) best = rack;
       if (rack.commonCount >= Math.min(minCommon, 5)) {
         return {
@@ -446,7 +466,6 @@
       }
     }
 
-    // Absolute best-effort — never return a dead rack if we found any commons
     if (best && best.commonCount > 0) {
       return {
         letters: best.letters,
@@ -455,12 +474,11 @@
       };
     }
 
-    // Last resort hardcoded
     const emergency = finalizeRack(
       letterCounts('REACTION'.split('')),
-      size,
       cfg.wordLength,
-      1
+      1,
+      []
     );
     return {
       letters: emergency.letters,
@@ -768,6 +786,8 @@
         commonCount: state.commonWords.length,
         commonSample: state.commonWords.slice(0, 12),
         letters: result.letters.join(''),
+        vowels: result.letters.filter((c) => 'AEIOU'.includes(c)).length,
+        consonants: result.letters.filter((c) => !'AEIOU'.includes(c)).length,
       };
     }, 50);
   }

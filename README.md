@@ -22,7 +22,7 @@ No build step, no server required for local play.
 
 - **5 levels** — required word length 4 → 8
 - **2 minutes** per level (timer pauses if the tab loses focus)
-- Letter sets: 9–12 cards, ≥30% vowels, max 3 of any consonant, enough valid words guaranteed
+- Letter sets: always **12 cards** — **4 vowels** + **8 consonants**, enough valid words guaranteed
 - Valid word: exact length, in dictionary, formable from cards, not already found
 - **+1** normal word · **+5** secret bonus word (one per round, not revealed)
 - After Level 5: final score → Play Again / Quit
